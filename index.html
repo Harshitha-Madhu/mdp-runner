@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDP Workbench: Infinite Runner</title>
+    <link rel="icon" href="data:;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg==">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="ui-container">
+        <h1>MDP Agent-Environment Interface</h1>
+        
+        <div class="panel">
+            <div class="control-group">
+                <label>Discount Factor ($\gamma$): <span id="gamma-val">0.95</span></label>
+                <input type="range" id="gamma-slider" min="0" max="0.99" step="0.01" value="0.95">
+            </div>
+
+            <div class="mode-toggle">
+                <button id="btn-episodic" class="active">Episodic Task</button>
+                <button id="btn-continuing">Continuing Task</button>
+                <button id="btn-policy">Enable Policy (π)</button>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="stat-card">
+                <small>Immediate Reward ($R_{t+1}$)</small>
+                <div id="reward-display">1</div>
+            </div>
+            <div class="stat-card">
+                <small>Expected Return ($G_t$)</small>
+                <div id="return-display">0.00</div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+    <div class="hint">Press <b>SPACE</b> to Jump manually | <b>π Policy</b> uses State-Value logic.</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
